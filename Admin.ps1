@@ -77,7 +77,7 @@ function Invoke-Sync {
 function Invoke-Validate {
     $required = @('Update.ps1', 'Start.ps1', 'Admin.ps1', 'MANUAL.md')
     foreach ($name in $required) { if (-not (Test-Path -LiteralPath (Join-Path $DevRoot $name) -PathType Leaf)) { throw ('Missing required entrypoint: ' + $name) } }
-    $unexpected = @(Get-ChildItem -LiteralPath $DevRoot -File | Where-Object { $RootFiles -notcontains $_.Name } | Select-Object -ExpandProperty Name)
+    $unexpected = @(Get-ChildItem -LiteralPath $DevRoot -File | Where-Object { $RootFiles -notcontains $_.Name -and $_.Name -ne 'README.md' } | Select-Object -ExpandProperty Name)
     if ($unexpected.Count -gt 0) { throw ('Unexpected root files: ' + ($unexpected -join ', ')) }
     foreach ($runtimeName in @('.staging', 'bds_downloads', 'staging_bds_smoke')) {
         if (Test-Path -LiteralPath (Join-Path $DevRoot $runtimeName)) { throw ('Runtime content must stay out of development zone: ' + $runtimeName) }

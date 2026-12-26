@@ -11,7 +11,7 @@
 
 ## 初次使用
 
-1. 进入桌面的 Minecraft-Starter-Dev。
+1. 创建相邻的 Minecraft-Starter-Dev 和空运行目录 Minecraft-Starter，再进入 Minecraft-Starter-Dev。
 2. 双击 Update.cmd。脚本会在缺少 Docker 时调用 winget 安装 Docker Desktop，并在用户区下载 BDS 和 FRP。
 3. 首次下载完成后，双击 Start.cmd。脚本会自动启动 Docker Desktop，然后启动 BDS。
 
@@ -27,7 +27,7 @@
 
 开发时只编辑 Minecraft-Starter-Dev。Admin.ps1 维护允许同步的根文件和源码目录：deploy/、package/、TrueIPGetter-Release/。它按 SHA-256 校验复制结果，不删除用户区文件，因此世界、日志、下载包、BDS 二进制和依赖始终留在用户区。
 
-旧中文入口和旧手册保存在用户区 .legacy-user-archive-20261014/；开发区旧文件保存在用户区 .legacy-dev-archive-20261014/，可作为回滚参考。
+全新安装不包含历史迁移备份。请在升级前单独保存世界目录与配置。
 
 ## 验证
 
